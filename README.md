@@ -47,10 +47,14 @@ ClauseGuard-AI/
 ```
 
 ## Run Locally
-git clone https://github.com/Vaidehigupta05/ClauseGuard-AI.git
+
+```bash
+git clone [https://github.com/Vaidehigupta05/ClauseGuard-AI.git](https://github.com/Vaidehigupta05/ClauseGuard-AI.git)
 cd ClauseGuard-AI
 python -m pip install -r requirements.txt
 copy .env.example .env
+```
+
 
 ## env
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -62,10 +66,12 @@ DATABASE_PATH=clauseguard.db
 python app.py
 
 ## Deploy on Render
-Create a Web Service on Render connected to Vaidehigupta05/ClauseGuard-AI (e.g., Singapore region).
-Build Command: pip install -r requirements.txt
-Start Command: gunicorn app:app
-Environment Variables: GEMINI_API_KEY, SECRET_KEY, and GEMINI_MODEL=gemini-3.5-flash-lite.
+
+Create a Web Service on Render connected to `Vaidehigupta05/ClauseGuard-AI` (e.g., Singapore region).
+
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `gunicorn app:app`
+- **Environment Variables:** `GEMINI_API_KEY`, `SECRET_KEY`, and `GEMINI_MODEL=gemini-3.5-flash-lite`.
 
 ## Disclaimer
 ClauseGuard AI is for informational purposes only and is not legal advice. Remove IDs, phone numbers, bank details, and other sensitive personal data before scanning.
