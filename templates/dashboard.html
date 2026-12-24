@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Scanner — ClauseGuard AI{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <form method="post" enctype="multipart/form-data" class="card stack">
+    <div class="row" style="justify-content:space-between;">
+      <h2 style="margin:0;">Scan Agreement</h2>
+      <button type="button" class="btn-ghost" id="load_sample_btn">Load Sample Agreement</button>
+    </div>
+
+    <div>
+      <label for="title">Agreement Title</label>
+      <input id="title" name="title" type="text" value="{{ title or '' }}" placeholder="e.g., Freelance Web Contract">
+    </div>
+
+    <div id="dropzone" class="dropzone">
+      <input id="contract_file" name="contract_file" type="file" accept=".pdf,.txt" hidden>
+      <div>Drop a PDF or TXT file here, or click to browse</div>
+      <small id="file_name" style="color:var(--muted);">No file selected</small>
+    </div>
+
+    <div>
+      <div class="row" style="justify-content:space-between;">
+        <label for="contract_text" style="margin:0;">Or Paste Contract Text</label>
+        <small id="char_count" style="color:var(--muted);">0 / 60,000 chars</small>
+      </div>
+      <textarea id="contract_text" name="contract_text" rows="12" placeholder="Paste lease, NDA, freelance agreement, or Terms of Service...">{{ contract_text or '' }}</textarea>
+    </div>
+
+    <button class="btn" type="submit">Analyze &amp; Save Report</button>
+  </form>
+
+  <div class="card stack">
+    <h2 style="margin:0;">Saved Reports</h2>
+    {% if reports %}
+      {% for r in reports %}
+        <a class="report-item" href="{{ url_for('view_report', report_id=r['id']) }}">
+          <div>
+            <strong>{{ r['title'] }}</strong>
+            <div style="color:var(--muted);font-size:0.85rem;">{{ r['mode'] }} · {{ r['created_at'] }}</div>
+          </div>
+          <span class="badge badge-Low">Verified</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--muted);">No saved reports yet. Run the sample contract to create your first one.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script id="sample_contract_data" type="application/json">{{ sample_text | tojson }}</script>
+{% endblock %}

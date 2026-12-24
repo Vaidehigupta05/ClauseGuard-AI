@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ report['title'] }} — ClauseGuard AI{% endblock %}
+{% block content %}
+<div class="card stack" style="margin-bottom:20px;">
+  <div class="row" style="justify-content:space-between;">
+    <div>
+      <h1 style="margin:0;">{{ report['title'] }}</h1>
+      <small style="color:var(--muted);">Mode: {{ report['mode'] }} · Unverified AI quotes rejected: {{ report['rejected_count'] }}</small>
+    </div>
+    <div class="row">
+      <button type="button" class="btn-ghost active" data-level-btn="plain">Plain English</button>
+      <button type="button" class="btn-ghost" data-level-btn="tldr">Short TL;DR</button>
+    </div>
+  </div>
+  <p style="margin:0;">{{ report['summary'] }}</p>
+  <div class="grid-3">
+    <div class="card"><span class="badge badge-High">High Risk</span> <strong>{{ counts['High'] }}</strong></div>
+    <div class="card"><span class="badge badge-Medium">Medium Risk</span> <strong>{{ counts['Medium'] }}</strong></div>
+    <div class="card"><span class="badge badge-Low">Low Risk</span> <strong>{{ counts['Low'] }}</strong></div>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px;">
+  <div class="stack">
+    {% for c in clauses %}
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <strong>{{ c['title'] }}</strong>
+          <span class="badge badge-{{ c['risk'] }}">{{ c['risk'] }}</span>
+        </div>
+        <blockquote>“{{ c['quote'] }}”</blockquote>
+        <div class="translation-box">
+          <small style="color:var(--accent);font-weight:700;">IN PLAIN LANGUAGE</small>
+          <div class="plain-translation" data-full="{{ c['plain_english'] }}" data-tldr="{{ c['tldr'] }}">
+            {{ c['plain_english'] }}
+          </div>
+        </div>
+        <p style="margin:6px 0;"><strong>Why it hurts:</strong> {{ c['explanation'] }}</p>
+        <p style="margin:6px 0;color:var(--muted);"><strong>Ask for:</strong> {{ c['ask'] }}</p>
+        <label class="row" style="margin-top:8px;">
+          <input
+            type="checkbox"
+            class="clause-toggle"
+            data-title="{{ c['title'] }}"
+            data-ask="{{ c['ask'] }}"
+            data-plain="{{ c['plain_english'] }}"
+            {{ 'checked' if c['risk'] != 'Low' else '' }}
+          >
+          Include in negotiation email
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Highlighted Document</h2>
+    <div class="doc-pane">{{ highlighted_html | safe }}</div>
+  </div>
+</div>
+
+<div class="card stack">
+  <div class="row" style="justify-content:space-between;">
+    <h2 style="margin:0;">Negotiation Email Draft</h2>
+    <div class="row">
+      <label class="row" style="margin:0;">
+        <input id="include_plain_in_email" type="checkbox" checked>
+        Include plain-language notes
+      </label>
+      <button type="button" class="btn" id="copy_email_btn">Copy Email</button>
+    </div>
+  </div>
+  <textarea id="negotiation_email" rows="10">{{ initial_email }}</textarea>
+</div>
+{% endblock %}
